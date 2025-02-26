@@ -61,5 +61,71 @@ function getColorWithRGBA(R, G, B, A) {
 ```
 使用forgeevent
 ```js
+//先判断是否为客户端环境，若在服务器使用则会崩掉服务器
+//当然做服务器的时候不加入这个也可以
+if (Platform.isClientEnvironment())
+    ForgeEvents.onEvent("net.minecraftforge.client.event.RenderGuiEvent$Pre",/**@param {$RenderGuiEvent$Pre_} event*/event => {
+        let GuiGraphics = event.getGuiGraphics()
+        let PoseStack = GuiGraphics.pose()
+        let Window = Client.getWindow()
 
+        //先创建一个沙盒环境，避免影响正常渲染
+        PoseStack.pushPose()
+        建议这样创建一个作用域来方便理清结构: {
+            //对应着xyz轴，在hud上的渲染中心点为左上角，往下是y轴正，往右是x轴正
+            //此处是将渲染中心移到屏幕中心
+            PoseStack.translate(Window.getGuiScaledWidth() / 2, Window.getGuiScaledHeight() / 2, 0)
+            //相对于中心点进行缩放
+            PoseStack.scale(2, 2, 2)
+
+            PoseStack.pushPose()
+            {
+                //进行旋转，使用角度为弧度制，即45度为PI/4
+                PoseStack.mulPose(new Quaternionf().rotateLocalZ(KMath.PI / 4))
+                //绘制一个矩形，起始坐标为-30,-30，结束坐标为30,30
+                GuiGraphics.fill(
+                    -30, -30,
+                    30, 30,
+                    getColorWithRGBA(255, 255, 0, 100)
+                )
+            }
+            PoseStack.popPose()
+
+            PoseStack.pushPose()
+            {
+                PoseStack.mulPose(new Quaternionf().rotateLocalZ(KMath.PI / 8))
+                PoseStack.translate(-15, -10, 0)
+                GuiGraphics["drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int,boolean)"](
+                    Client.font,
+                    //这里填写想要显示的文本，需要是字符串
+                    "Hello World",
+                    //渲染的坐标
+                    0, 0,
+                    getColorWithRGBA(0, 0, 0, 100),
+                    //这个是是否开启文字阴影
+                    false
+                )
+            }
+            PoseStack.popPose()
+
+            PoseStack.pushPose()
+            {
+                GuiGraphics.blit(
+                    new ResourceLocation('minecraft:textures/item/potion.png'),
+                    //坐标xyz，z在这里理解为深度即可，xy定义的是图片左上角的位置
+                    -40, -30, 5,
+                    //U V，我的理解是材质裁剪开始的坐标
+                    0, 0,
+                    //W H，显示的材质大小
+                    16, 16,
+                    //设置材质大小，一般设置为图片的尺寸，如果和图片尺寸于填写不一致，会拉伸
+                    16, 16
+                )
+            }
+            PoseStack.popPose()
+
+            //结束创建
+        }
+        PoseStack.popPose()
+    })
 ```
