@@ -2,7 +2,10 @@
 本篇围绕着在kubejs中的使用来讲。
 # RenderEvent
 在这里我会介绍部分有关于render的event<br>
-RenderGuiEvent:<br>
+1. RenderGuiEvent<br>
+这是对于hud的渲染,具有Pre和Post的子类<br>
+一般在这个事件里面绘制属于自己的hud<br>
+2. RenderGuiEvent<br>
 这是对于hud的渲染,具有Pre和Post的子类<br>
 一般在这个事件里面绘制属于自己的hud<br>
 # PoseStack
