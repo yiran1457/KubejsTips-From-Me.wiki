@@ -13,9 +13,13 @@ let $RenderGuiEvent$Post = Java.loadClass("net.minecraftforge.client.event.Rende
 1. ScreenEvent$Render<br>
 这是对于屏幕的渲染,具有Pre和Post的子类<br>
 一般除了游戏界面,你的设置,背包,甚至聊天栏和主菜单都会过这个事件<br>
+2. ScreenEvent$BackgroundRendered<br>
+在对于屏幕的渲染结束后执行<br>
+用于在背景上方但在工具提示下方绘制<br>
 ```
-let ScreenEvent$Render$Pre = Java.loadClass("net.minecraftforge.client.event.ScreenEvent$Render$Pre")
-let ScreenEvent$Render$Post = Java.loadClass("net.minecraftforge.client.event.ScreenEvent$Render$Post")
+let $ScreenEvent$Render$Pre = Java.loadClass("net.minecraftforge.client.event.ScreenEvent$Render$Pre")
+let $ScreenEvent$Render$Post = Java.loadClass("net.minecraftforge.client.event.ScreenEvent$Render$Post")
+let $ScreenEvent$BackgroundRendered = Java.loadClass("net.minecraftforge.client.event.ScreenEvent$BackgroundRendered")
 ```
 # PoseStack
 ## PushPose/PopPose
