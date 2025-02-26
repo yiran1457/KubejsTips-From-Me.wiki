@@ -2,14 +2,15 @@
 本篇围绕着在kubejs中的使用来讲。
 # RenderEvent
 在这里我会介绍部分有关于render的event<br>
-1. RenderGuiEvent<br>
+* RenderGuiEvent<br>
 这是对于hud的渲染,具有Pre和Post的子类<br>
 一般在这个事件里面绘制属于自己的hud<br>
 ```
 let $RenderGuiEvent$Pre = Java.loadClass("net.minecraftforge.client.event.RenderGuiEvent$Pre")
 let $RenderGuiEvent$Post = Java.loadClass("net.minecraftforge.client.event.RenderGuiEvent$Post")
 ```
-2. ScreenEvent$Render<br>
+* ScreenEvent<br>
+1. ScreenEvent$Render<br>
 这是对于屏幕的渲染,具有Pre和Post的子类<br>
 一般除了游戏界面,你的设置,背包,甚至聊天栏和主菜单都会过这个事件<br>
 ```
