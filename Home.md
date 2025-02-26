@@ -95,6 +95,8 @@ if (Platform.isClientEnvironment())
             {
                 PoseStack.mulPose(new Quaternionf().rotateLocalZ(KMath.PI / 8))
                 PoseStack.translate(-15, -10, 0)
+                //因为笨牛无法准确识别参数所以需要标注参数使用["方法名(参数,...参数)"]
+                //不然就等着你的游戏...BOOM!
                 GuiGraphics["drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int,boolean)"](
                     Client.font,
                     //这里填写想要显示的文本，需要是字符串
