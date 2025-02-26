@@ -51,22 +51,55 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
 
 
 # GuiGraphics<br>
-在这里会介绍常用的3个GuiGraphics的使用方法<br>
+**在这里会介绍常用的3个GuiGraphics的使用方法**<br>
+
 * 绘制矩形<br>
-GuiGraphics.fill(x1,y1,x2,y2,color)<br>
+`GuiGraphics.fill(x1,y1,x2,y2,color)`<br>
 x1,y1,x2,y2没什么好说的,两组坐标<br>
 color需要传入int,因为kjs的color有问题,我建议使用Java的Color类<br>
 详情可见后面的实际使用处<br>
-* 绘制材质<br>
-GuiGraphics.blit(ResourceLocation,X,Y,Z,U,V,W,H,SizeX,SizeY)<br>
-ResourceLocation: 材质路径<br>
-> 例如:ResourceLocation('minecraft:textures/item/potion.png')
+```js
+GuiGraphics.fill(
+    -30, -30,
+    30, 30,
+    //此处的方法为我自己封装的函数
+    getColorWithRGBA(255, 255, 0, 100)
+)
+```
 
+* 绘制材质<br>
+`GuiGraphics.blit(ResourceLocation,X,Y,Z,U,V,W,H,SizeX,SizeY)`<br>
+ResourceLocation: 材质路径<br>
 X,Y,Z: X,Y定义的是图片左上角的坐标,Z在屏幕上绘制时可以直接理解为深度<br>
 U,V: 我的理解是材质裁剪开始的坐标<br>
 W,H: 显示的材质大小<br>
 SizeX,SizeY: 设置材质大小，一般设置为图片的尺寸，如果和图片尺寸于填写不一致，会拉伸<br>
+```js
+GuiGraphics.blit(
+    ResourceLocation('minecraft:textures/item/potion.png'),
+    -40, -30, 5,
+    0, 0,
+    16, 16,
+    16, 16
+)
+```
 
+* 绘制文字<br>
+`GuiGraphics.drawString(Font,String,X,Y,Color,Shadow)`<br>
+Font: 字体,一般填入Client.font即可<br>
+X,Y: 渲染文字的左下坐标<br>
+Color: 也是int的颜色,设置文字的渲染颜色<br>
+Shadow: 是个布尔值,控制是否渲染文字阴影<br>
+```js
+//此处如此写drawString是为了标注清楚,否则因为参数指向多个方法会报错
+GuiGraphics["drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int,boolean)"](
+    Client.font,
+    "Hello World",
+    0, 0,
+    getColorWithRGBA(0, 0, 0, 100),
+    false
+)
+```
 
 
 # 实际使用
@@ -140,7 +173,7 @@ if (Platform.isClientEnvironment())
             PoseStack.pushPose()
             {
                 GuiGraphics.blit(
-                    new ResourceLocation('minecraft:textures/item/potion.png'),
+                    ResourceLocation('minecraft:textures/item/potion.png'),
                     //坐标xyz，z在这里理解为深度即可，xy定义的是图片左上角的位置
                     -40, -30, 5,
                     //U V，我的理解是材质裁剪开始的坐标
