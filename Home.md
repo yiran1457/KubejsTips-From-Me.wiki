@@ -1,7 +1,9 @@
 芝士一篇小教程，有关于MC的render，如果有需要可以来看看。<br>
 本篇围绕着在kubejs中的使用来讲。
+
 # RenderEvent
 在这里我会介绍部分有关于render的event<br>
+
 * RenderGuiEvent<br>
 这是对于hud的渲染,具有Pre和Post的子类<br>
 一般在这个事件里面绘制属于自己的hud<br>
@@ -9,6 +11,7 @@
 let $RenderGuiEvent$Pre = Java.loadClass("net.minecraftforge.client.event.RenderGuiEvent$Pre")
 let $RenderGuiEvent$Post = Java.loadClass("net.minecraftforge.client.event.RenderGuiEvent$Post")
 ```
+
 * ScreenEvent<br>
 1. ScreenEvent$Render<br>
 这是对于屏幕的渲染,具有Pre和Post的子类<br>
@@ -21,6 +24,15 @@ let $ScreenEvent$Render$Pre = Java.loadClass("net.minecraftforge.client.event.Sc
 let $ScreenEvent$Render$Post = Java.loadClass("net.minecraftforge.client.event.ScreenEvent$Render$Post")
 let $ScreenEvent$BackgroundRendered = Java.loadClass("net.minecraftforge.client.event.ScreenEvent$BackgroundRendered")
 ```
+
+* RenderLivingEvent<br>
+这是对于屏幕的渲染,具有Pre和Post的子类<br>
+需要注意的一点是这里的y往下是正方向<br>
+```
+let $RenderLivingEvent$Pre = Java.loadClass("net.minecraftforge.client.event.RenderLivingEvent$Pre")
+let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.RenderLivingEvent$Post")
+```
+
 # PoseStack
 ## PushPose/PopPose
 这个在我看来就是创建一个沙盒环境。<br>
