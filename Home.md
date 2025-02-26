@@ -60,7 +60,7 @@ color需要传入int,因为kjs的color有问题,我建议使用Java的Color类<b
 * 绘制材质<br>
 GuiGraphics.blit(ResourceLocation,X,Y,Z,U,V,W,H,SizeX,SizeY)<br>
 ResourceLocation: 材质路径<br>
-> 例如:ResourceLocation('minecraft:textures/item/potion.png')
+> 例如:ResourceLocation('minecraft:textures/item/potion.png')<br>
 X,Y,Z: X,Y定义的是图片左上角的坐标,Z在屏幕上绘制时可以直接理解为深度<br>
 U,V: 我的理解是材质裁剪开始的坐标<br>
 W,H: 显示的材质大小<br>
