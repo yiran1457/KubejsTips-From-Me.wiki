@@ -41,3 +41,25 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
     PoseStack.pushPose()
     PoseStack.popPose()
 ```
+
+# 实际使用
+这里提供一个在hud上面绘制一个矩形的,一个文字和一个材质的例子<br>
+这里因为kjs的color一样的问题,于是我自己写了一个获取颜色的函数
+```js
+let $Color = Java.loadClass('java.awt.Color')
+/**
+ * 输入RGBA RGB为0-255 A为0-100 (为什么A不是255，因为我觉得透明度是百分制好一点)
+ * @param {number} R 
+ * @param {number} G 
+ * @param {number} B 
+ * @param {number} A 
+ * @returns {number}
+ */
+function getColorWithRGBA(R,G,B,A){
+    return new $Color(R/255,G/255,B/255,A/100).getRGB()
+}
+```
+使用forgeevent
+```
+
+```
