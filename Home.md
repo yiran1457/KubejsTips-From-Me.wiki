@@ -55,8 +55,8 @@ let $Color = Java.loadClass('java.awt.Color')
  * @param {number} A 
  * @returns {number}
  */
-function getColorWithRGBA(R,G,B,A){
-    return new $Color(R/255,G/255,B/255,A/100).getRGB()
+function getColorWithRGBA(R, G, B, A) {
+    return new $Color(R / 255, G / 255, B / 255, A / 100).getRGB()
 }
 ```
 使用forgeevent
