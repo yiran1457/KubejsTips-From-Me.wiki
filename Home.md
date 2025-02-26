@@ -41,7 +41,7 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
 
 
 # PoseStack
-## PushPose/PopPose
+* PushPose/PopPose
 这个在我看来就是创建一个沙盒环境。<br>
 在pushPose和popPose中间对PoseStack的操作不会影响外面。<br>
 ```js
@@ -52,12 +52,12 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
 
 # GuiGraphics<br>
 在这里会介绍常用的3个GuiGraphics的使用方法<br>
-## 绘制矩形<br>
+* 绘制矩形<br>
 GuiGraphics.fill(x1,y1,x2,y2,color)<br>
 x1,y1,x2,y2没什么好说的,两组坐标<br>
 color需要传入int,因为kjs的color有问题,我建议使用Java的Color类<br>
 详情可见后面的实际使用处<br>
-## 绘制材质<br>
+* 绘制材质<br>
 GuiGraphics.blit(ResourceLocation,X,Y,Z,U,V,W,H,SizeX,SizeY)<br>
 ResourceLocation: 材质路径<br>
 > 例如:ResourceLocation('minecraft:textures/item/potion.png')
