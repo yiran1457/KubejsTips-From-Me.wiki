@@ -44,7 +44,7 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
 
 # 实际使用
 这里提供一个在hud上面绘制一个矩形的,一个文字和一个材质的例子<br>
-这里因为kjs的color一样的问题,于是我自己写了一个获取颜色的函数
+这里因为kjs的color有问题,于是我自己写了一个获取颜色的函数
 ```js
 let $Color = Java.loadClass('java.awt.Color')
 /**
