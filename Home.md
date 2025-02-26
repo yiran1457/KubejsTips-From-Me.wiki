@@ -64,7 +64,7 @@ function getColorWithRGBA(R, G, B, A) {
 //先判断是否为客户端环境，若在服务器使用则会崩掉服务器
 //当然做服务器的时候不加入这个也可以
 if (Platform.isClientEnvironment())
-    ForgeEvents.onEvent("net.minecraftforge.client.event.RenderGuiEvent$Pre",/**@param {$RenderGuiEvent$Pre_} event*/event => {
+    ForgeEvents.onEvent("net.minecraftforge.client.event.RenderGuiEvent$Pre",event => {
         let GuiGraphics = event.getGuiGraphics()
         let PoseStack = GuiGraphics.pose()
         let Window = Client.getWindow()
