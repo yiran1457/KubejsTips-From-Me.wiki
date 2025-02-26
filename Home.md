@@ -26,12 +26,19 @@ let $ScreenEvent$BackgroundRendered = Java.loadClass("net.minecraftforge.client.
 ```
 
 * RenderLivingEvent<br>
-这是对于屏幕的渲染,具有Pre和Post的子类<br>
+这是对于实体的渲染,具有Pre和Post的子类<br>
 需要注意的一点是这里的y往下是正方向<br>
 ```js
 let $RenderLivingEvent$Pre = Java.loadClass("net.minecraftforge.client.event.RenderLivingEvent$Pre")
 let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.RenderLivingEvent$Post")
 ```
+
+<br>
+更多event正在赶来...<br>
+少女祈祷中...
+<br>
+
+
 
 # PoseStack
 ## PushPose/PopPose
@@ -41,6 +48,25 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
     PoseStack.pushPose()
     PoseStack.popPose()
 ```
+
+
+# GuiGraphics<br>
+在这里会介绍常用的3个GuiGraphics的使用方法<br>
+## 绘制矩形<br>
+GuiGraphics.fill(x1,y1,x2,y2,color)<br>
+x1,y1,x2,y2没什么好说的,两组坐标<br>
+color需要传入int,因为kjs的color有问题,我建议使用Java的Color类<br>
+详情可见后面的实际使用处<br>
+## 绘制材质<br>
+GuiGraphics.blit(ResourceLocation,X,Y,Z,U,V,W,H,SizeX,SizeY)<br>
+ResourceLocation: 材质路径<br>
+> 例如:ResourceLocation('minecraft:textures/item/potion.png')
+X,Y,Z: X,Y定义的是图片左上角的坐标,Z在屏幕上绘制时可以直接理解为深度<br>
+U,V: 我的理解是材质裁剪开始的坐标<br>
+W,H: 显示的材质大小<br>
+SizeX,SizeY: 设置材质大小，一般设置为图片的尺寸，如果和图片尺寸于填写不一致，会拉伸<br>
+
+
 
 # 实际使用
 这里提供一个在hud上面绘制一个矩形的,一个文字和一个材质的例子<br>
