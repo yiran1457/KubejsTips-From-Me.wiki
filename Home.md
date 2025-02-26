@@ -1,4 +1,10 @@
-芝士一篇小教程，有关于MC的render，如果有需要可以来看看
+芝士一篇小教程，有关于MC的render，如果有需要可以来看看。<br>
+本篇围绕着在kubejs中的使用来讲。
+# RenderEvent
+在这里我会介绍部分有关于render的event<br>
+RenderGuiEvent:<br>
+这是对于hud的渲染,具有Pre和Post的子类<br>
+一般在这个事件里面绘制属于自己的hud<br>
 # PoseStack
 ## PushPose/PopPose
 这个在我看来就是创建一个沙盒环境。<br>
