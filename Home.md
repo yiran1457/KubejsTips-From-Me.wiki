@@ -1,5 +1,7 @@
 芝士一篇小教程，有关于MC的render，如果有需要可以来看看。<br>
-本篇围绕着在kubejs中的使用来讲。
+本篇围绕着在kubejs中的使用来讲。<br><br>
+如果看完仍有不明白的或者对render有更多想法的<br>
+欢迎来kjs交流群`665153457`寻找我`忆然`
 
 # RenderEvent
 在这里我会介绍部分有关于render的event<br>
