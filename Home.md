@@ -43,6 +43,8 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
 
 
 # PoseStack
+PoseStack的获取一般是从GuiGraphics获取`GuiGraphics.pose()`<br>
+有部分event也会直接提供PoseStack<br>
 * pushPose/popPose<br>
 这个在我看来就是创建一个沙盒环境。<br>
 在pushPose和popPose中间对PoseStack的操作不会影响外面。<br>
@@ -70,7 +72,7 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
 * mulPose<br>
 相对中心坐标进行旋转<br>
 一般需要使用四元数`Quaternionf`进行旋转<br>
-`这里仅介绍简单的相对于XYZ轴的旋转`<br>
+`这里仅演示简单的相对于Z轴的旋转的代码`<br>
 ```js
     //在屏幕上绘制时一般不需要考虑X和Y轴的旋转
     //这个方法使用的是弧度制的旋转(即360° == 2 * PI)
