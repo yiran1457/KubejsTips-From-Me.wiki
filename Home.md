@@ -43,13 +43,41 @@ let $RenderLivingEvent$Post = Java.loadClass("net.minecraftforge.client.event.Re
 
 
 # PoseStack
-* PushPose/PopPose
+* pushPose/popPose<br>
 这个在我看来就是创建一个沙盒环境。<br>
 在pushPose和popPose中间对PoseStack的操作不会影响外面。<br>
 ```js
     PoseStack.pushPose()
     PoseStack.popPose()
 ```
+
+* translate<br>
+修改渲染的中心坐标<br>
+对于渲染的缩放与旋转都是依据中心坐标来的<br>
+```js
+    //填写的是三维坐标(X ,Y ,Z )
+    PoseStack.translate(0 ,10 ,0)
+```
+
+* scale<br>
+相对中心坐标进行缩放<br>
+在需要一些高精度的坐标(因为坐标不支持小数)渲染的时候一般可以考虑将缩放写小,实际大小写大获得更精细的渲染<br>
+```js
+    //可以控制三个方向的缩放(X ,Y ,Z )
+    PoseStack.scale(2 ,2 ,1 )
+```
+
+* mulPose<br>
+相对中心坐标进行旋转<br>
+一般需要使用四元数`Quaternionf`进行旋转<br>
+`这里仅介绍简单的相对于XYZ轴的旋转`<br>
+```js
+    //在屏幕上绘制时一般不需要考虑X和Y轴的旋转
+    //这个方法使用的是弧度制的旋转(即360° == 2 * PI)
+    //因为Math里面的PI有未知的问题,这里使用了kjs提供的KMath
+    PoseStack.mulPose(new Quaternionf().rotateLocalZ(KMath.PI / 4))
+```
+
 
 
 # GuiGraphics<br>
