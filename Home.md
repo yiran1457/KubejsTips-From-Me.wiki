@@ -89,7 +89,7 @@ PoseStack的获取一般是从GuiGraphics获取`GuiGraphics.pose()`<br>
 ```js
 let $GuiGraphics = Java.loadClass("net.minecraft.client.gui.GuiGraphics")
     //在事件里面
-    let GuiGraphics = new $GuiGraphics(Client ,event.getPoseStack() ,event.getBufferSource())
+    let GuiGraphics = new $GuiGraphics(Client ,event.getPoseStack() ,Client.renderBuffers().bufferSource())
 ```
 
 * 绘制矩形<br>
