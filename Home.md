@@ -88,6 +88,13 @@ PoseStack的获取一般是从GuiGraphics获取`GuiGraphics.pose()`<br>
 若未提供则可以去loadclass去new一个<br>
 ```js
 let $GuiGraphics = Java.loadClass("net.minecraft.client.gui.GuiGraphics")
+/*如果发现使用三个参数进行new $GuiGraphics报错请尝试加入这些代码
+    let GuiGraphics$Class = $GuiGraphics.__javaObject__
+    let GuiGraphics$Constructors = GuiGraphics$Class.getDeclaredConstructors()
+    GuiGraphics$Constructors.forEach(Constructor=>{
+        Constructor.setAccessible(true)
+    })
+*/
     //在事件里面
     let GuiGraphics = new $GuiGraphics(Client ,event.getPoseStack() ,Client.renderBuffers().bufferSource())
 ```
