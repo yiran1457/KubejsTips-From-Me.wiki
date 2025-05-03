@@ -138,7 +138,7 @@ Color : 也是int的颜色,设置文字的渲染颜色<br>
 Shadow : 是个布尔值,控制是否渲染文字阴影<br>
 ```js
 //此处如此写drawString是为了标注清楚,否则因为参数指向多个方法会报错
-GuiGraphics["drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int,boolean)"](
+GuiGraphics["drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)"](
     Client.font,
     "Hello World",
     0, 0,
